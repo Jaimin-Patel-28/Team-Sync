@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { loginEmployee } from "./authActions";
+import { loggedInEmployee, loginEmployee } from "./authActions";
 
 let authSlice = createSlice({
   name: "auth",
@@ -19,6 +19,7 @@ let authSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
+      // post(/auth/login)
       .addCase(loginEmployee.pending, (state) => {
         state.isLoading = true;
       })
@@ -27,6 +28,18 @@ let authSlice = createSlice({
         state.isLoading = false;
       })
       .addCase(loginEmployee.rejected, (state) => {
+        state.isLoading = false;
+      })
+
+      // get(/auth/me)
+      .addCase(loggedInEmployee.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(loggedInEmployee.fulfilled, (state, action) => {
+        state.employee = action.payload;
+        state.isLoading = false;
+      })
+      .addCase(loggedInEmployee.rejected, (state) => {
         state.isLoading = false;
       });
   },
